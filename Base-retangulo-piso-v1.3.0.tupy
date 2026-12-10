@@ -1,0 +1,43 @@
+#Variaveis
+real base
+real altura
+real precometro
+inteiro caixa
+real precocalculado
+real arredondarvalor
+real precofinal
+#Receber valores
+escrever("Digite o valor da base, altura e preço metro em metros")
+ler(base)
+
+#Testar se o valor é válido
+enquanto base <= 0.0:
+    escrever("Aceito apenas números positivos. Reescreva a base:")
+    ler(base)
+    
+ler(altura)
+
+enquanto altura <= 0.0:
+    escrever ("Aceito apenas números positivos. Reescreva a altura:")
+    ler(altura)
+    
+ler(precometro)
+
+enquanto precometro <= 0.0:
+    escrever ("Aceito apenas números positivos. Reescreva o preço do metro:")
+    ler(precometro)
+    
+ler(caixa)
+#Calcular o Preço do metro quadrado  
+precocalculado <- (base * altura)
+arredondarvalor <- teto(precocalculado)
+
+enquanto arredondarvalor mod caixa != 0.0:
+    arredondarvalor <- arredondarvalor + 1.0
+precofinal <- arredondarvalor * precometro
+    
+escrever("-"*45)
+escrever("O cliente terá que comprar " + arredondarvalor div caixa " caixas")
+escrever("O valor de cada caixa sairá de R$" + caixa * precometro)
+escrever("   O valor do orçamento será de R$ "+ precofinal)
+escrever("-"*45)
