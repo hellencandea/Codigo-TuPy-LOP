@@ -1,0 +1,41 @@
+#Variaveis
+real base
+real altura
+real precocalculado
+real arredondarvalor
+real precofinal
+real precometro <- 5
+inteiro caixa <- 10
+
+#Receber valores.
+escrever("-"*45)
+escrever("  Digite o valor da base e altura em metros")
+escrever("-"*45)
+
+ler(base)
+
+#Testar se os valores são válidos.
+enquanto base <= 0.0:
+    escrever("Aceito apenas números positivos. Reescreva a base:")
+    ler(base)
+    
+ler(altura)
+
+enquanto altura <= 0.0:
+    escrever ("Aceito apenas números positivos. Reescreva a altura:")
+    ler(altura)
+    
+#Calcular o Preço do metro quadrado  
+precocalculado <- (base * altura)
+arredondarvalor <- teto(precocalculado)
+
+# Arredonda a quantidade de piso para cima, garantindo que seja possível comprar caixas inteiras.
+enquanto arredondarvalor mod caixa != 0.0:
+    arredondarvalor <- arredondarvalor + 1.0
+precofinal <- arredondarvalor * precometro
+
+#Mensagem final para o consumidor.
+escrever("  O cliente terá que comprar " + arredondarvalor/caixa + " caixas.")
+escrever("  O valor de cada caixa sairá de R$" + caixa * precometro + ".")
+escrever("  O valor do orçamento será de R$ "+ precofinal+ ".")
+escrever("-"*45)
