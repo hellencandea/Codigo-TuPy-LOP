@@ -1,0 +1,32 @@
+#Variaveis
+real base
+real altura
+real precometro
+real precocalculado
+
+#Receber valores
+ler(base)
+
+#Testar se o valor é válido
+enquanto base <= 0.0:
+    escrever("Aceito apenas números positivos")
+    ler(base)
+ 
+ler (precometro)
+
+
+enquanto precometro <= 0.0:
+    escrever ("Reescreva o preço do metro:")
+    ler(precometro)
+    
+ler(altura)
+
+enquanto altura <= 0.0:
+    escrever ("Reescreva a altura:")
+    ler(altura)
+
+#Calcular o Preço do metro quadrado
+precocalculado <- (base * altura) * precometro
+escrever("-"*45)
+escrever("   O valor do orçamento será de R$ "+ precocalculado)
+escrever("-"*45)
